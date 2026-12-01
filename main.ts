@@ -11,9 +11,15 @@ const EXCUSE =
 
 // Hard gate from the competition rules: the entry must be 1-200 UTF-8
 // characters. Refuse to write anything invalid rather than risk a 0.
-if (EXCUSE.length < 1 || EXCUSE.length > 200 || EXCUSE.trim().length === 0) {
-  throw new Error(`excuse is ${EXCUSE.length} chars, outside the 1-200 gate`);
+function checkLengthGate(text, min, max) {
+  if (text.length < min || text.length > max || text.trim().length === 0) {
+    throw new Error(
+      `excuse is ${text.length} chars, outside the ${min}-${max} gate`,
+    );
+  }
 }
+
+checkLengthGate(EXCUSE, 1, 200);
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
